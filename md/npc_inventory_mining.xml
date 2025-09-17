@@ -109,7 +109,7 @@
                   <do_if value="$Config.{'$enable_lodestones'} and ($Config.{'$lodestone_chance'} gt 0)">
                     <set_value name="$roll" exact="[1,100].random"/>
                     <do_if value="$roll le $Config.{'$lodestone_chance'}">
-                      <add_inventory entity="$pilot" ware="ware.inv_lodestone" amount="1"/>
+                      <add_inventory entity="$pilot" ware="ware.inv_magneticmaterial" amount="1"/>
                       <do_if value="$Config.{'$enable_debug'}">
                         <debug_text text="'[NPC Inventory Mining] Added Lodestones to ' + $ship.name + ' pilot (roll: ' + $roll + '/' + $Config.{'$lodestone_chance'} + ')'" chance="100"/>
                       </do_if>
@@ -130,7 +130,7 @@
                     </do_if>
                     
                     <do_if value="$Config.{'$enable_lodestones'}">
-                      <set_value name="$total_items" exact="$total_items + $pilot.inventory.{ware.inv_lodestone}.count"/>
+                      <set_value name="$total_items" exact="$total_items + $pilot.inventory.{ware.inv_magneticmaterial}.count"/>
                     </do_if>
                     
                     <!-- Check if threshold reached -->
