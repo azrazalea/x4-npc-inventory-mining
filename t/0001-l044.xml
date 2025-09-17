@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="44" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="language.xsd">
+  <page id="1000" title="NPC Inventory Mining" descr="Localization for NPC Inventory Mining mod">
+    <t id="1000">NPC Inventory Mining</t>
+    <t id="1001">Automatically adds Spacefly Eggs, Unstable Crystals, and Lodestones to mining ship pilot inventories at configurable rates. Ships automatically deposit items to PHQ when inventory threshold is reached.</t>
+    <t id="1002">NPC Inventory Mining</t>
+    <t id="1003">Check Interval (seconds)</t>
+    <t id="1004">Deposit Threshold (items)</t>
+    <t id="1005">Spacefly Eggs Spawn Chance (%)</t>
+    <t id="1006">Unstable Crystals Spawn Chance (%)</t>
+    <t id="1007">Lodestone Spawn Chance (%)</t>
+    <t id="1008">Enable Spacefly Eggs</t>
+    <t id="1009">Enable Unstable Crystals</t>
+    <t id="1010">Enable Lodestones</t>
+    <t id="1011">Enable Debug Logging</t>
+    <t id="1012">Enable Mod</t>
+    <t id="1013">Mod Status: Disabled</t>
+    
+    <!-- Option descriptions -->
+    <t id="1020">Enable or disable the NPC Inventory Mining mod</t>
+    <t id="1021">How often to check mining ships for item addition (seconds)</t>
+    <t id="1022">Number of items before ship deposits to PHQ</t>
+    <t id="1023">Enable adding Spacefly Eggs to mining ship pilots</t>
+    <t id="1024">Percentage chance to add Spacefly Eggs per check (0-100%)</t>
+    <t id="1025">Enable adding Unstable Crystals to mining ship pilots</t>
+    <t id="1026">Percentage chance to add Unstable Crystals per check (0-100%)</t>
+    <t id="1027">Enable adding Lodestones to mining ship pilots</t>
+    <t id="1028">Percentage chance to add Lodestones per check (0-100%)</t>
+    <t id="1029">Enable debug logging to help troubleshoot issues</t>
+  </page>
+</language>

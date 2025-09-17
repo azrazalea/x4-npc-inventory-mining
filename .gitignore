@@ -1,0 +1,26 @@
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Other mod examples (reference only)
+Other mod examples/
+
+# Research files
+research.md
+
+# Log files
+*.log
+
+# X4 generated files
+*.dat.gz

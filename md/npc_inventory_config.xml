@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="NpcInventoryMining_config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <cue name="Config">
+      <actions>
+        <include_actions ref="Reset_Config"/>
+      </actions>
+    </cue>
+    
+    <library name="Reset_Config">
+      <actions>
+        <set_value
+          name="Config.$Config"
+          exact="table[
+            $enable_mod = null,
+            $check_interval = null,
+            $deposit_threshold = null,
+            $enable_spacefly_eggs = null,
+            $spacefly_chance = null,
+            $enable_unstable_crystals = null,
+            $unstable_chance = null,
+            $enable_lodestones = null,
+            $lodestone_chance = null,
+            $enable_debug = null
+          ]"
+        />
+      </actions>
+    </library>
+
+    <!-- Register the config menu -->
+    <cue name="Reset_OnReload" instantiate="true">
+      <conditions>
+        <event_cue_signalled cue="md.Simple_Menu_Options.Reloaded"/>
+      </conditions>
+      <actions>
+        <!-- Main Controls -->
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$enable_mod',
+            $name       = {1000, 1012},
+            $mouseover  = {1000, 1020},
+            $type       = 'button',
+            $default    = 1,
+            $callback   = OnChange
+          ]"
+        />
+        
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$check_interval',
+            $name       = {1000, 1003},
+            $mouseover  = {1000, 1021},
+            $type       = 'slidercell',
+            $default    = 300,
+            $args       = table[$min = 30, $max = 900, $step = 30, $suffix = 's'],
+            $callback   = OnChange
+          ]"
+        />
+        
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$deposit_threshold',
+            $name       = {1000, 1004},
+            $mouseover  = {1000, 1022},
+            $type       = 'slidercell',
+            $default    = 10,
+            $args       = table[$min = 5, $max = 50, $step = 1, $suffix = ' items'],
+            $callback   = OnChange
+          ]"
+        />
+        
+        <!-- Spacefly Eggs -->
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$enable_spacefly_eggs',
+            $name       = {1000, 1008},
+            $mouseover  = {1000, 1023},
+            $type       = 'button',
+            $default    = 1,
+            $callback   = OnChange
+          ]"
+        />
+        
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$spacefly_chance',
+            $name       = {1000, 1005},
+            $mouseover  = {1000, 1024},
+            $type       = 'slidercell',
+            $default    = 30,
+            $args       = table[$min = 0, $max = 100, $step = 5, $suffix = '%'],
+            $callback   = OnChange
+          ]"
+        />
+        
+        <!-- Unstable Crystals -->
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$enable_unstable_crystals',
+            $name       = {1000, 1009},
+            $mouseover  = {1000, 1025},
+            $type       = 'button',
+            $default    = 1,
+            $callback   = OnChange
+          ]"
+        />
+        
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$unstable_chance',
+            $name       = {1000, 1006},
+            $mouseover  = {1000, 1026},
+            $type       = 'slidercell',
+            $default    = 15,
+            $args       = table[$min = 0, $max = 100, $step = 5, $suffix = '%'],
+            $callback   = OnChange
+          ]"
+        />
+        
+        <!-- Lodestones -->
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$enable_lodestones',
+            $name       = {1000, 1010},
+            $mouseover  = {1000, 1027},
+            $type       = 'button',
+            $default    = 1,
+            $callback   = OnChange
+          ]"
+        />
+        
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$lodestone_chance',
+            $name       = {1000, 1007},
+            $mouseover  = {1000, 1028},
+            $type       = 'slidercell',
+            $default    = 5,
+            $args       = table[$min = 0, $max = 100, $step = 5, $suffix = '%'],
+            $callback   = OnChange
+          ]"
+        />
+        
+        <!-- Debug -->
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$enable_debug',
+            $name       = {1000, 1011},
+            $mouseover  = {1000, 1029},
+            $type       = 'button',
+            $default    = 0,
+            $callback   = OnChange
+          ]"
+        />
+      </actions>
+    </cue>
+
+    <!-- Utility cue to handle the config changes -->
+    <cue name="OnChange" instantiate="true">
+      <conditions>
+        <event_cue_signalled />
+      </conditions>
+      <actions>
+        <debug_to_file name="'NPCInventoryMining'" text="'%s --- NPCInventoryMining_Config --- Changing %s from %s to %s.'.[player.age, event.param.$id, Config.$Config.{event.param.$id}, event.param.$value]" />        
+        <set_value
+          name="Config.$Config.{event.param.$id}"
+          exact="event.param.$value"
+        />
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>

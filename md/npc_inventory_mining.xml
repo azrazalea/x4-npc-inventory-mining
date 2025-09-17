@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="NpcInventoryMining" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+
+  <cues>
+
+    <!-- Initialization Cue - follows getting paid mod pattern -->
+    <cue name="Initialize">
+      <conditions>
+        <check_any>
+          <event_cue_signalled cue="md.Setup.GameStart" />
+          <event_player_created/>
+          <event_cue_signalled/>
+        </check_any>
+      </conditions>
+      <actions>
+        <!-- Show initialization message -->
+        <show_help duration="10s" custom="'NPC Inventory Mining v1.0 loaded!'"/>
+        <debug_text text="'[NPC Inventory Mining] Mod initialized'" chance="100"/>
+        
+      </actions>
+      <cues>
+        <!-- Main monitoring cue - nested like getting paid -->
+        <cue name="MiningShipMonitor" instantiate="true" checkinterval="30s" checktime="player.age + 30s">
+          <!-- Uses checkinterval like getting paid mod -->
+      <actions>
+        <set_value name="$Config" exact="md.NpcInventoryMining_config.Config.$Config"/>
+        <do_if value="$Config.{'$enable_mod'}">
+          <!-- Find all player ships -->
+          <find_object name="$playerships" owner="faction.player" recursive="true" class="[class.ship_xl, class.ship_l, class.ship_m, class.ship_s]" multiple="true" space="player.galaxy"/>
+          
+          <do_if value="$Config.{'$enable_debug'}">
+            <debug_text text="'[NPC Inventory Mining] Starting mining ship scan...'" chance="100"/>
+            
+            <!-- Debug logbook entry showing all ship states -->
+            <set_value name="$debug_info" exact="'Ship Status Report:\n'"/>
+            <do_for_each name="$debug_ship" in="$playerships">
+              <set_value name="$debug_info" exact="$debug_info + 
+                '• ' + $debug_ship.name + ' (' + $debug_ship.idcode + ')\n' +
+                '  - Exists: ' + $debug_ship.exists + '\n' +
+                '  - Operational: ' + $debug_ship.isoperational + '\n' +
+                '  - Wreck: ' + $debug_ship.iswreck + '\n' +
+                '  - Pilot exists: ' + $debug_ship.pilot.exists + '\n' +
+                '  - Default order: ' + @$debug_ship.defaultorder.id + '\n' +
+                '  - Current order: ' + @$debug_ship.order.id + '\n' +
+                '  - Assignment: ' + @$debug_ship.assignment.id + '\n' +
+                '  - Last processed: ' + @$debug_ship.pilot.$npc_inv_mining_last_processed + '\n\n'"/>
+            </do_for_each>
+            
+            <show_help duration="5s" custom="'NPC Mining Scan: Found ' + $playerships.count + ' ships. Debug enabled.'"/>
+            <write_to_logbook category="general" title="'NPC Inventory Mining Debug'" text="$debug_info"/>
+          </do_if>
+          
+          <!-- Process all player ships -->
+          <do_for_each name="$ship" in="$playerships">
+            <!-- Enhanced ship condition checks based on working mod patterns -->
+            <do_if value="$ship.exists and (not $ship.iswreck) and $ship.isoperational and $ship.pilot.exists and ($ship.pilot != player.entity)">
+              <!-- Check if ship has mining order -->
+              <set_value name="$is_mining" exact="false"/>
+              
+              <!-- Check current order only -->
+              <set_value name="$order_id" exact="@$ship.order.id"/>
+              <do_if value="$order_id == 'MiningCollect'">
+                <set_value name="$is_mining" exact="true"/>
+              </do_if>
+              
+              <do_if value="$is_mining">
+                <!-- Throttling mechanism - skip if recently processed -->
+                <set_value name="$should_process" exact="true"/>
+                <do_if value="@$ship.pilot.$npc_inv_mining_last_processed">
+                  <do_if value="(player.age - $ship.pilot.$npc_inv_mining_last_processed) lt 2min">
+                    <set_value name="$should_process" exact="false"/>
+                  </do_if>
+                </do_if>
+                
+                <do_if value="$should_process">
+                  <do_if value="$Config.{'$enable_debug'}">
+                    <debug_text text="'[NPC Inventory Mining] Found mining ship: ' + $ship.name + ' (ID: ' + $ship.idcode + ', Order: ' + @$ship.defaultorder.id + ')'" chance="100"/>
+                  </do_if>
+                  
+                  <!-- Mark ship as processed -->
+                  <set_value name="$ship.pilot.$npc_inv_mining_last_processed" exact="player.age"/>
+                  
+                  <!-- Add items to pilot inventory inline -->
+                  <set_value name="$pilot" exact="$ship.pilot"/>
+                  
+                  <!-- Spacefly Eggs -->
+                  <do_if value="$Config.{'$enable_spacefly_eggs'} and ($Config.{'$spacefly_chance'} gt 0)">
+                    <set_value name="$roll" exact="[1,100].random"/>
+                    <do_if value="$roll le $Config.{'$spacefly_chance'}">
+                      <add_inventory entity="$pilot" ware="ware.inv_spaceflyeggs" amount="1"/>
+                      <do_if value="$Config.{'$enable_debug'}">
+                        <debug_text text="'[NPC Inventory Mining] Added Spacefly Eggs to ' + $ship.name + ' pilot (roll: ' + $roll + '/' + $Config.{'$spacefly_chance'} + ')'" chance="100"/>
+                      </do_if>
+                    </do_if>
+                  </do_if>
+                  
+                  <!-- Unstable Crystals -->
+                  <do_if value="$Config.{'$enable_unstable_crystals'} and ($Config.{'$unstable_chance'} gt 0)">
+                    <set_value name="$roll" exact="[1,100].random"/>
+                    <do_if value="$roll le $Config.{'$unstable_chance'}">
+                      <add_inventory entity="$pilot" ware="ware.inv_unstablecrystal" amount="1"/>
+                      <do_if value="$Config.{'$enable_debug'}">
+                        <debug_text text="'[NPC Inventory Mining] Added Unstable Crystals to ' + $ship.name + ' pilot (roll: ' + $roll + '/' + $Config.{'$unstable_chance'} + ')'" chance="100"/>
+                      </do_if>
+                    </do_if>
+                  </do_if>
+                  
+                  <!-- Lodestones -->
+                  <do_if value="$Config.{'$enable_lodestones'} and ($Config.{'$lodestone_chance'} gt 0)">
+                    <set_value name="$roll" exact="[1,100].random"/>
+                    <do_if value="$roll le $Config.{'$lodestone_chance'}">
+                      <add_inventory entity="$pilot" ware="ware.inv_lodestone" amount="1"/>
+                      <do_if value="$Config.{'$enable_debug'}">
+                        <debug_text text="'[NPC Inventory Mining] Added Lodestones to ' + $ship.name + ' pilot (roll: ' + $roll + '/' + $Config.{'$lodestone_chance'} + ')'" chance="100"/>
+                      </do_if>
+                    </do_if>
+                  </do_if>
+                  
+                  <!-- Check deposit threshold inline -->
+                  <do_if value="player.headquarters.exists">
+                    <!-- Count total inventory items -->
+                    <set_value name="$total_items" exact="0"/>
+                    
+                    <do_if value="$Config.{'$enable_spacefly_eggs'}">
+                      <set_value name="$total_items" exact="$total_items + $pilot.inventory.{ware.inv_spaceflyeggs}.count"/>
+                    </do_if>
+                    
+                    <do_if value="$Config.{'$enable_unstable_crystals'}">
+                      <set_value name="$total_items" exact="$total_items + $pilot.inventory.{ware.inv_unstablecrystal}.count"/>
+                    </do_if>
+                    
+                    <do_if value="$Config.{'$enable_lodestones'}">
+                      <set_value name="$total_items" exact="$total_items + $pilot.inventory.{ware.inv_lodestone}.count"/>
+                    </do_if>
+                    
+                    <!-- Check if threshold reached -->
+                    <do_if value="$total_items ge $Config.{'$deposit_threshold'}">
+                      <do_if value="$Config.{'$enable_debug'}">
+                        <debug_text text="'[NPC Inventory Mining] Ship ' + $ship.name + ' has ' + $total_items + ' items, triggering PHQ deposit'" chance="100"/>
+                      </do_if>
+                      
+                      <!-- Create deposit order to PHQ -->
+                      <create_order id="'DepositInventory'" object="$ship" immediate="true"/>
+                      
+                      <do_if value="$Config.{'$enable_debug'}">
+                        <debug_text text="'[NPC Inventory Mining] Created PHQ deposit order for ' + $ship.name" chance="100"/>
+                        <show_help duration="10s" custom="'NPC Inventory Mining: ' + $ship.name + ' heading to PHQ to deposit ' + $total_items + ' items'"/>
+                      </do_if>
+                    </do_if>
+                  </do_if>
+                </do_if>
+              </do_if>
+            </do_if>
+          </do_for_each>
+        </do_if>
+      </actions>
+    </cue>
+
+      </cues>
+    </cue>
+
+  </cues>
+</mdscript>

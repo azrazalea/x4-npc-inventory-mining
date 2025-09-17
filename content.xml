@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="npc_inventory_mining" name="NPC Inventory Mining" description="Automatically adds rare items to mining ship pilot inventories and manages PHQ deposits" author="azrazalea" version="100" date="2025-09-17" save="0" enabled="1" sync="false">
+  <text language="44" name="NPC Inventory Mining" description="Automatically adds Spacefly Eggs, Unstable Crystals, and Lodestones to mining ship pilot inventories at configurable rates. Ships automatically deposit items to PHQ when inventory threshold is reached." author="azrazalea"/>
+  <dependency id="ws_2042901274" name="SirNukes Mod Support APIs"/>
+</content>
