@@ -117,7 +117,7 @@
                   </do_if>
                   
                   <!-- Check deposit threshold inline -->
-                  <do_if value="player.headquarters.exists">
+                  <do_if value="$Config.{'$enable_phq_deposit'}">
                     <!-- Count total inventory items -->
                     <set_value name="$total_items" exact="0"/>
                     

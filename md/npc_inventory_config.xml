@@ -21,6 +21,7 @@
             $unstable_chance = null,
             $enable_lodestones = null,
             $lodestone_chance = null,
+            $enable_phq_deposit = null,
             $enable_debug = null
           ]"
         />
@@ -155,6 +156,20 @@
             $type       = 'slidercell',
             $default    = 5,
             $args       = table[$min = 0, $max = 100, $step = 5, $suffix = '%'],
+            $callback   = OnChange
+          ]"
+        />
+        
+        <!-- PHQ Deposit -->
+        <signal_cue_instantly
+          cue = "md.Simple_Menu_Options.Register_Option"
+          param = "table[
+            $category   = {1000, 1002},
+            $id         = '$enable_phq_deposit',
+            $name       = {1000, 1014},
+            $mouseover  = {1000, 1030},
+            $type       = 'button',
+            $default    = 1,
             $callback   = OnChange
           ]"
         />

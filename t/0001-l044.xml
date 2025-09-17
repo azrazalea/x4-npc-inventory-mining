@@ -27,5 +27,7 @@
     <t id="1027">Enable adding Lodestones to mining ship pilots</t>
     <t id="1028">Percentage chance to add Lodestones per check (0-100%)</t>
     <t id="1029">Enable debug logging to help troubleshoot issues</t>
+    <t id="1014">Auto-Deposit to PHQ</t>
+    <t id="1030">When threshold is reached, ships automatically deposit items to PHQ (requires PHQ)</t>
   </page>
 </language>
