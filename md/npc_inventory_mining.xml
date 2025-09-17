@@ -15,12 +15,12 @@
       <actions>
         <!-- Show initialization message -->
         <show_help duration="10s" custom="'NPC Inventory Mining v1.0 loaded!'"/>
-        <debug_text text="'[NPC Inventory Mining] Mod initialized'" chance="100"/>
+        <debug_text text="'[NPC Inventory Mining] Mod initialized (checking every 5 minutes)'" chance="100"/>
         
       </actions>
       <cues>
         <!-- Main monitoring cue - nested like getting paid -->
-        <cue name="MiningShipMonitor" instantiate="true" checkinterval="30s" checktime="player.age + 30s">
+        <cue name="MiningShipMonitor" instantiate="true" checkinterval="300s" checktime="player.age + 300s">
           <!-- Uses checkinterval like getting paid mod -->
       <actions>
         <set_value name="$Config" exact="md.NpcInventoryMining_config.Config.$Config"/>

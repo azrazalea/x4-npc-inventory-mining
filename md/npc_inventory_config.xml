@@ -13,7 +13,6 @@
           name="Config.$Config"
           exact="table[
             $enable_mod = null,
-            $check_interval = null,
             $deposit_threshold = null,
             $enable_spacefly_eggs = null,
             $spacefly_chance = null,
@@ -44,20 +43,6 @@
             $mouseover  = {1000, 1020},
             $type       = 'button',
             $default    = 1,
-            $callback   = OnChange
-          ]"
-        />
-        
-        <signal_cue_instantly
-          cue = "md.Simple_Menu_Options.Register_Option"
-          param = "table[
-            $category   = {1000, 1002},
-            $id         = '$check_interval',
-            $name       = {1000, 1003},
-            $mouseover  = {1000, 1021},
-            $type       = 'slidercell',
-            $default    = 300,
-            $args       = table[$min = 30, $max = 900, $step = 30, $suffix = 's'],
             $callback   = OnChange
           ]"
         />
